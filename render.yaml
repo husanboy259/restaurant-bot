@@ -1,0 +1,14 @@
+# Render.com da telegram-bot ni deploy qilish
+# https://dashboard.render.com → New → Blueprint → Connect repo, Root Directory: telegram-bot
+
+services:
+  - type: web
+    name: restaurant-order-bot
+    runtime: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
